@@ -89,10 +89,17 @@ async function displayPlantes(plantes) {
 
     } catch (error) {
         console.log(error);
-        
-        
+          const div = document.createElement("div");
+          div.className = "card";
+         const message = document.createElement("message");
+         message.className = "message";
+        message.textContent = ("Aucun plante .");
+         div.appendChild(message);
+         plantCard.appendChild(div); 
     }
 }
+
+
 
 
 
