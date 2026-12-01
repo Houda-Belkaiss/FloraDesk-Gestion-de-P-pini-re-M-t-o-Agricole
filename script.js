@@ -79,7 +79,6 @@ async function displayPlantes(plantes) {
                 <div>
                 <div class="flex gap-5"id="${element.name}">
                      <p><span class="text-green-900 text-lg px-2 sm:pl-9"> Quantité:</span>${element.quantity}</p>
-                     
                 </div>
                 <p><span class="text-green-900 text-lg px-2 sm:pl-9">   Prix:</span>${element.price} DH </p>
                 </div>
@@ -117,6 +116,8 @@ async function displayPlantes(plantes) {
         }
     })
 }
+
+
     
    
 
