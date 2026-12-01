@@ -35,8 +35,6 @@ async function getPlantes() {
     displayPlantes(plantes);
     validationDeStock(plantes);
     
-    
-    
    } catch (error) {
     console.log(error);
     const div = document.createElement("div");
