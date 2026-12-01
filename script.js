@@ -33,6 +33,7 @@ async function getPlantes() {
    // console.log(plantes.plants);
    plantes = allPlantes.plants;
     displayPlantes(plantes);
+    validationDeStock(plantes);
     
     
     
@@ -63,7 +64,7 @@ async function displayPlantes(plantes) {
          plantCard.appendChild(div);
         return; 
      }
-     console.log(plantes);
+    // console.log(plantes);
      plantCard.innerHTML = "";
      plantes.forEach(element => {
      plantCard.innerHTML += ` <div class="w-full border rounded-xl overflow-hidden shadow-sm ">
@@ -75,9 +76,12 @@ async function displayPlantes(plantes) {
                     <h2 class="font-bold text-2xl"> ${element.name}</h2>
                     <p class="border  p-1 rounded-lg bg-green-300">${element.category}</p>
                 </div>
-                <div class="pl-9 ">
-                     <p><span class="text-green-900 text-lg px-2 sm:pl-9">  Quantité:</span>${element.quantity}</p>
-                     <p><span class="text-green-900 text-lg px-2 sm:pl-9">   Prix:</span>${element.price} DH </p>
+                <div>
+                <div class="flex gap-5"id="${element.name}">
+                     <p><span class="text-green-900 text-lg px-2 sm:pl-9"> Quantité:</span>${element.quantity}</p>
+                     
+                </div>
+                <p><span class="text-green-900 text-lg px-2 sm:pl-9">   Prix:</span>${element.price} DH </p>
                 </div>
             <div class="flex gap-6">
                 <button type="button" class="border rounded-lg  w-1/2 bg-amber-100 text-amber-900 p-2">Modifier</button>
@@ -98,6 +102,23 @@ async function displayPlantes(plantes) {
          plantCard.appendChild(div); 
     }
 }
+
+
+ function validationDeStock(plantes){
+   // console.log(plantes);
+         plantes.forEach(element => {
+        if (element.quantity <= 5) {
+            const quantity = document.getElementById(element.name);
+                const paraghrape = document.createElement("p");
+             paraghrape.className = "px-2 py-1 text-xs font-semibold text-white bg-red-600 rounded";
+            paraghrape.textContent = "Stock critique";
+           quantity.appendChild(paraghrape);
+        
+        }
+    })
+}
+    
+   
 
 
 
