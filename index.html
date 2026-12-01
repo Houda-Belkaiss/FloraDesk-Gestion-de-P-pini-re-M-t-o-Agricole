@@ -3,9 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
     <title>FloraDesk</title>
 </head>
-<body>
-    
+<body class="bg-[#F8FAF5] text-gray-800">
+    <header class="flex justify-between items-center  p-4 bg-white shadow-sm">
+        <strong class="text-2xl font-bold text-green-800">FloraDesk</strong>
+        <button id="menu" class="md:hidden text-2xl">
+             <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav id="navbar" class="hidden md:block">
+            <ul class=" text-green-600 flex flex-col md:flex-row gap-5">
+            <li><i class="fa-solid fa-house "></i>Tableau de bord</li>
+            <li><i class="fa-solid fa-seedling"></i>Plantes</li>
+            <li><i class="fa-solid fa-cloud"></i>Météo</li>
+        </ul>
+        </nav>
+</header>
+<main>
+        <section class="p-4">
+            
+            <div class="bg-[#DBEAFE] flex flex-col gap-4 p-9 mx-2 border rounded-lg sm:mx-4 md:flex-row md:items-center md:justify-between md:p-10">
+            <div class="w-full md:w-1/3">
+                <label class="">Ville</label>
+                <select name="" id="" class="w-full p-2 border rounded-lg ">
+                    <option value="">choisir un ville</option>
+                </select>
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold">20 °C</h3>
+            </div>
+            <div>
+                <p>Vent 12 km/h · Pluie 0 mm</p>
+                <p>Forte chaleur : surveiller l’hydratation</p>
+            </div>
+            </div> 
+        </section>
+        <section class=" m-4 p-4 ">
+            <h1 class="font-bold text-2xl">	Tableau de bord</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 m-4">
+            <div class=" border rounded-lg  p-3 w-full bg-green-50">
+                <div class="flex gap-3">
+                    <i class="fa-solid fa-seedling text-green-800 text-2xl"></i>
+                <h2 class="text-2xl font-bold">120</h2>
+                </div>
+                <P>Réferences</P>
+            </div>
+            <div class=" border rounded-lg  p-3 w-full bg-amber-50">
+                <div class="flex gap-3">
+                 <i class="fa-solid fa-box text-2xl text-orange-400"></i>
+                <h2 class="text-2xl font-bold">1200 </h2>
+                </div> 
+                <P>Quantité totale</P>
+            </div>
+            <div class=" border rounded-lg  p-3 w-full bg-blue-50">
+                <div class="flex gap-3">
+                 <i class="fa-solid fa-coins text-2xl text-orange-400"></i>
+                <h2 class="text-2xl font-bold">1200 MAD</h2>
+                </div>
+                <P>Valeur totale</P>
+            </div>
+            </div>
+        </section>
+        <section class=" mr-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ml-10">
+            <div class="flex flex-col ">
+                <label>Recherche</label>
+                <input type="text" placeholder="recherche" class="border rounded-lg p-2 ">
+            </div>
+            <div class="flex flex-col ">
+                <label>Catégorie</label>
+                <select name="" id="" class="border rounded-lg p-2"><option value="">Toutes</option></select>
+            </div>
+            <div class="flex flex-col  ">
+                <label >Trier par</label>
+                <select  class="border rounded-lg p-2">
+                     <option value="">Nom A-Z</option>
+                     <option value="">Prix croissant</option>
+                     <option value="">Prix décroissant</option>
+                    </select>
+                
+            </div>
+            <div>
+                <P>Ajouter</P>
+               <button id="ajoute-plante" type="submit" class=" bg-green-700 text-white px-4 py-2 rounded-lg">Ajouter une plante</button>
+            </div>  
+        </section>
+        <dialog id="dialog" class="w-[90%] max-w-lg rounded-xl p-6 m-auto">
+            <form class="flex flex-col gap-5">
+                <div>
+                 <h2>Ajouter une plante</h2>
+                    <label for="">Nom</label>
+                    <input type="text" class="w-full border rounded-lg p-2">
+                    <label>Catégorie</label>
+                    <select class="w-full border rounded-lg p-2">
+                        <option value="">Choisir une catégorie</option>
+                    </select>
+                    <label>Exposition</label>
+                    <select class="w-full border rounded-lg p-2">
+                        <option value="">Choisir</option>
+                    </select>
+                    <label for="">Quantité</label>
+                    <input type="text"class="w-full border rounded-lg p-2">
+                    <label for="">Prix</label>
+                    <input type="text"class="w-full border rounded-lg p-2">
+                    <label for="">URL image </label>
+                    <input type="text"class="w-full border rounded-lg p-2">
+                </div>
+                <div class="flex gap-3">
+                <button id="button-annuler" class="w-1/2 border rounded-lg p-2 bg-gray-300">Annuler</button>
+                <button class="w-1/2 border rounded-lg p-2 bg-green-700 text-white">Enregistrer</button>
+                </div>
+                
+            </form>
+        </dialog>
+        <section id="Plant-Card" class=" m-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 p-4">
+            <!-- <div class="w-full border rounded-xl overflow-hidden shadow-sm ">
+            <div class="w-full h-48">
+                <img src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="p-3 ">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <h2 class="font-bold text-2xl">Lavande </h2>
+                    <p class="border  p-1 rounded-lg bg-green-300">categorie</p>
+                </div>
+                <div class="pl-9 ">
+                     <p><span class="text-green-900 text-lg px-2 sm:pl-9">  Quantité:</span>12</p>
+                     <p><span class="text-green-900 text-lg px-2 sm:pl-9">   Prix:</span>120 DH </p>
+                </div>
+            <div class="flex gap-6">
+                <button type="button" class="border rounded-lg  w-1/2 bg-amber-100 text-amber-900 p-2">Modifier</button>
+                <button type="button" class="border rounded-lg  w-1/2 bg-red-50 text-red-600 p-2 ">Supprimer</button>
+</div>
+            </div>
+            </div> -->
+            
+        </section>
+
+    </main>
+
+    <footer>
+
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 
+    <script src="script.js"></script>
 </body>
 </html>
