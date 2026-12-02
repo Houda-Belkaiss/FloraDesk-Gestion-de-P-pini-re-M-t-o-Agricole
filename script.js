@@ -139,7 +139,6 @@ async function displayPlantes(plantes) {
          plantes.forEach(element => {
         if (element.quantity <= 5) {
             const quantity = document.getElementById(element.id);
-            const quantity = document.getElementById(element.name);
                 const paraghrape = document.createElement("p");
              paraghrape.className = "px-2 py-1 text-xs font-semibold text-white bg-red-600 rounded";
             paraghrape.textContent = "Stock critique";
@@ -162,13 +161,13 @@ form.addEventListener('submit', function(event){
     }
     
    const plant = {
-     //   id : ,
-       Name : userName.value,
+        id : Date.now(),
+       name : userName.value,
        scientificName: scientificName.value,
        category:Catégorie.value ,
        exposition: Exposition.value,
        watering: watering.value ,
-       quantité : quantité.value,
+       quantity : quantité.value,
        price : price.value,
        image : URLimage.value 
 }
