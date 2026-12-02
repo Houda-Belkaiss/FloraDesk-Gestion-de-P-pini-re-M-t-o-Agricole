@@ -5,8 +5,28 @@ const ajouterPlant = document.getElementById("ajoute-plante");
 const dialog = document.getElementById("dialog");
 const buttonAnnuler = document.getElementById("button-annuler");
 const plantCard = document.getElementById("Plant-Card");
+const form = document.getElementById("forme");
+const userName = document.getElementById("userName");
+ const scientificName = document.getElementById("scientificName");
+ const quantité = document.getElementById("quantité");
+ const price = document.getElementById("price");
+ const URLimage = document.getElementById("URLimage");
+ const errorName = document.getElementById("error-name");
+ const errorScientificName = document.getElementById("error-scientificName");
+ const errorQuantité = document.getElementById("error-quantité");
+ const errorPrix = document.getElementById("error-prix");
+ const errorImage = document.getElementById("error-image");
+ const Catégorie = document.getElementById("Catégorie");
+ const Exposition = document.getElementById("Exposition");
+ const watering = document.getElementById("watering");
+ const buttonEnregistrer = document.getElementById("button-enregistrer");
+
+ 
+ 
+
 
 let plantes = [];
+
 
 menu.addEventListener("click", function(){
     navbar.classList.toggle("hidden");
@@ -16,7 +36,10 @@ ajouterPlant.addEventListener("click", function(){
     dialog.showModal();
 })
 buttonAnnuler.addEventListener("click", function(){
-    dialog.closeModal();
+    dialog.close();
+})
+buttonEnregistrer.addEventListener("click", function(){
+    dialog.close();
 })
  
 getPlantes();
@@ -33,6 +56,7 @@ async function getPlantes() {
    // console.log(plantes.plants);
    plantes = allPlantes.plants;
     displayPlantes(plantes);
+    validationDeStock(plantes);
     
     
     
@@ -41,7 +65,7 @@ async function getPlantes() {
     const div = document.createElement("div");
     div.className = "card";
 
-    const message = document.createElement("message");
+    const message = document.createElement("p");
     message.className = "message";
     message.textContent = ("Failed, try again");
 
@@ -53,35 +77,44 @@ async function getPlantes() {
 
 async function displayPlantes(plantes) {
     try {
+        plantCard.innerHTML = "";
         if (plantes.length == 0) {
             const div = document.createElement("div");
           div.className = "card";
-         const message = document.createElement("message");
+         const message = document.createElement("p");
          message.className = "message";
         message.textContent = ("Aucun plante disponible pour le moment.");
          div.appendChild(message);
          plantCard.appendChild(div);
         return; 
      }
-     console.log(plantes);
-     plantCard.innerHTML = "";
+    // console.log(plantes);
+     
      plantes.forEach(element => {
-     plantCard.innerHTML += ` <div class="w-full border rounded-xl overflow-hidden shadow-sm ">
-            <div class="w-full h-48">
-                <img src="${element.image}" alt="" class="w-full h-full object-cover">
+     plantCard.innerHTML += ` <div class="w-full bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm ">
+            <div class="w-full h-52 overflow-hidden">
+                <img src="${element.image}" alt="${element.name}" class="w-full h-full object-cover">
             </div>
-            <div class="p-3 ">
-                <div class="flex flex-wrap justify-between items-center gap-2">
-                    <h2 class="font-bold text-2xl"> ${element.name}</h2>
-                    <p class="border  p-1 rounded-lg bg-green-300">${element.category}</p>
+            <div class="p-5">
+             <div class="mb-4">
+                <div class="flex flex-wrap justify-between items-start gap-2">
+                    <h2 class="font-bold text-xl text-gray-800"> ${element.name}</h2>
+                     <span class="text-xs font-semibold bg-green-100 text-green-800 px-3 py-1 rounded-full whitespace-nowrap"> ${element.category}</span>
+                       </div>
+                      <p class="text-sm italic text-gray-500 mt-1">${element.scientificName}</p>
                 </div>
-                <div class="pl-9 ">
-                     <p><span class="text-green-900 text-lg px-2 sm:pl-9">  Quantité:</span>${element.quantity}</p>
-                     <p><span class="text-green-900 text-lg px-2 sm:pl-9">   Prix:</span>${element.price} DH </p>
+                <div class="space-y-3 text-sm text-gray-600"id="${element.id}">
+               <p><span class="font-semibold text-green-900">Quantité :</span>${element.quantity} </p>
+               <p> <span class="font-semibold text-green-900">Exposition :</span>  ${element.exposition} </p>
+               <p>  <span class="font-semibold text-green-900">Arrosage :</span>  ${element.watering}  </p>
+                <p>
+                <span class="font-semibold text-green-900">Prix :</span>
+                <span class="font-bold text-green-800">${element.price} DH</span> </p>
+                </div>
                 </div>
             <div class="flex gap-6">
-                <button type="button" class="border rounded-lg  w-1/2 bg-amber-100 text-amber-900 p-2">Modifier</button>
-                <button type="button" class="border rounded-lg  w-1/2 bg-red-50 text-red-600 p-2 ">Supprimer</button>
+                <button id="${element.id}" type="button" class=" rounded-lg  w-1/2 bg-amber-100 text-amber-900 p-2">Modifier</button>
+                <button id="${element.id}" type="button" class=" rounded-lg  w-1/2 bg-red-50 text-red-600 p-2 ">Supprimer</button>
          </div>
             </div>
             </div>`   
@@ -91,13 +124,152 @@ async function displayPlantes(plantes) {
         console.log(error);
           const div = document.createElement("div");
           div.className = "card";
-         const message = document.createElement("message");
+         const message = document.createElement("p");
          message.className = "message";
         message.textContent = ("Aucun plante .");
          div.appendChild(message);
          plantCard.appendChild(div); 
     }
 }
+
+
+ function validationDeStock(plantes){
+   // console.log(plantes);
+         plantes.forEach(element => {
+        if (element.quantity <= 5) {
+            const quantity = document.getElementById(element.id);
+                const paraghrape = document.createElement("p");
+             paraghrape.className = "px-2 py-1 text-xs font-semibold text-white bg-red-600 rounded";
+            paraghrape.textContent = "Stock critique";
+           quantity.appendChild(paraghrape);
+        
+        }
+    })
+}
+
+form.addEventListener('submit', function(event){
+    event.preventDefault();
+    
+  const validName = validationName(userName.value);
+   const validSientificName = validationScientificName(scientificName.value);
+   const validQuantite = validationQuantité(quantité.value);
+   const validPrice = validationPrice(price.value);
+   const validURL = validationURLimage(URLimage.value);
+    if (validName === false || validSientificName === false || validQuantite === false || validPrice === false || validURL === false) {
+        return;
+    }
+    
+   const plant = {
+     //   id : ,
+       Name : userName.value,
+       scientificName: scientificName.value,
+       category:Catégorie.value ,
+       exposition: Exposition.value,
+       watering: watering.value ,
+       quantité : quantité.value,
+       price : price.value,
+       image : URLimage.value 
+}
+
+
+   userName.value = "";
+    scientificName.value = "";
+    quantité.value = "";
+    price.value = "";
+    URLimage.value = "";
+   console.log(plant);
+    plantes.push(plant);
+    console.log(plantes);
+    displayPlantes(plantes);
+
+})
+
+
+Catégorie.addEventListener('change', function(){
+    console.log(Catégorie.value);
+    
+})
+Exposition.addEventListener('change', function(){
+    console.log(Exposition.value);
+    
+})
+watering.addEventListener('change', function(){
+    console.log(watering.value);
+    
+})
+
+
+function validationName(userName){
+    if (userName.trim() === "") {
+        errorName.textContent = "Name is required";
+        return false;
+    }
+    const nameRegex = /^[a-zA-Z ]{3,}$/;
+    //console.log(nameRegex.test("12Houd"));
+    if (!nameRegex.test(userName)) {
+        errorName.textContent = "Name is non valide";
+        return false;
+    }
+    errorName.textContent = "";
+    return true;
+}
+
+function validationScientificName(scientificName){
+    if (scientificName.trim() === "") {
+        errorScientificName.textContent = "scientificName is required";
+        return false;
+    }
+    const nameRegex = /^[a-zA-Z ]{3,}$/;
+    
+    if (!nameRegex.test(scientificName)) {
+        errorScientificName.textContent = "scientificName is non valide";
+        return false;
+    }
+    errorScientificName.textContent = "";
+    return true;
+}
+
+function validationQuantité(quantité){
+    if (quantité.trim() === "") {
+        errorQuantité.textContent = "scientificName is required";
+        return false;
+    }
+    if (quantité <= 0) {
+        errorQuantité.textContent = "Invalid quantity. It must be greater than 0";
+        return false;
+    }
+    errorQuantité.textContent = "";
+    return true;
+}
+function validationPrice(price){
+    if (price.trim() === "") {
+        errorPrix.textContent = "price is required";
+        return false;
+    }
+    if (price <= 0) {
+        errorPrix.textContent = "Invalid price. It must be greater than 0";
+        return false;
+    }
+    errorPrix.textContent = "";
+    return true;
+}
+function validationURLimage(URLimage){
+    if (URLimage.trim() === "") {
+        errorImage.textContent = "URL image is required";
+        return false;
+    }
+
+    const urlImageRegex = /^https?:\/\/.+$/i;
+    //console.log(urlImageRegex.test("hhhh"));
+    if (!urlImageRegex.test(URLimage)) {
+        errorImage.textContent = "url image is non valide";
+        return false;
+    }
+    errorImage.textContent = "";
+    return true;
+}
+
+
 
 
 
