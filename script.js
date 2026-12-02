@@ -1,4 +1,3 @@
-
 const menu = document.getElementById("menu");
 const navbar = document.getElementById("navbar");
 const ajouterPlant = document.getElementById("ajoute-plante");
@@ -31,7 +30,9 @@ const buttonModifier = document.getElementById("button-Modifier");
   const CatégorieUpdate = document.getElementById("CatégorieUpdate");
  const ExpositionUpdate = document.getElementById("ExpositionUpdate");
  const wateringUpdate = document.getElementById("wateringUpdate");
-
+const references = document.querySelector(".references");
+const somme = document.querySelector(".total");
+const valeurTotal = document.querySelector(".valeurTotal");
 
 let plantes = [];
 
@@ -67,8 +68,9 @@ async function getPlantes() {
     displayPlantes(plantes);
     validationDeStock(plantes);
     updatePlante(plantes);
-    
-    
+    displayReferense(plantes);
+    displayQuantite(plantes);
+    displayValeurTotal(plantes);
     
    } catch (error) {
     console.log(error);
@@ -324,7 +326,26 @@ function validationURLimage(URLimage){
 })
 }
 
+function displayReferense(plantes){
+let newplantes = plantes.filter( plant => plant.quantity > 0);
+references.textContent = newplantes.length;
+}
 
+function displayQuantite(plantes){
+   const total = plantes.reduce((acc, element)=>{
+        return acc + element.quantity;
+    },0)
+   // console.log(total);
+  somme.textContent = total;   
+}
+
+function displayValeurTotal(plantes){
+   const somme =  plantes.reduce((acc ,element)=>{
+         return acc + (element.quantity * element.price);
+        
+    }, 0);
+   valeurTotal.textContent = somme;
+}
 
 
 
