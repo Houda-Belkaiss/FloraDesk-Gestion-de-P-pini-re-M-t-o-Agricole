@@ -71,6 +71,7 @@ async function getPlantes() {
     displayReferense(plantes);
     displayQuantite(plantes);
     displayValeurTotal(plantes);
+    suppimePlant(plantes);
     
    } catch (error) {
     console.log(error);
@@ -132,7 +133,7 @@ async function displayPlantes(plantes) {
             </div>
             </div>`   
      });
-
+     suppimePlant(plantes);
     } catch (error) {
         console.log(error);
           const div = document.createElement("div");
@@ -199,6 +200,9 @@ function validationForm(){
     plantes.push(plant);
     console.log(plantes);
     displayPlantes(plantes);
+    displayQuantite(plantes);
+    displayReferense(plantes);
+    displayValeurTotal(plantes);
      
    
 
@@ -345,6 +349,35 @@ function displayValeurTotal(plantes){
         
     }, 0);
    valeurTotal.textContent = somme;
+}
+
+
+function suppimePlant(plantes){
+    const supprimeBtn = plantCard.querySelectorAll(".supprimer");
+    let newPlantes ;
+    supprimeBtn.forEach(button => {
+        button.addEventListener('click', function(event){
+            console.log(event.target.id);
+           swal.fire({
+            title: "confirme",
+            text : "Vous douvais supprimer c'est plante",
+            icon : "warning",
+            showCancelButton : true,
+            confirmButtonText : "Confirmer",
+            cancelButtonText: "Annuler"
+           }).then((result)=>{
+            //console.log(result.isConfirmed);
+            if (result.isConfirmed) {
+               newPlantes = plantes.filter(element => element.id != event.target.id);
+               console.log(newPlantes);  
+               displayPlantes(newPlantes);
+               displayReferense(newPlantes);
+               displayQuantite(newPlantes);
+               displayValeurTotal(newPlantes);
+            }
+           })
+        })
+    })
 }
 
 
