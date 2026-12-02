@@ -21,8 +21,16 @@ const userName = document.getElementById("userName");
  const watering = document.getElementById("watering");
  const buttonEnregistrer = document.getElementById("button-enregistrer");
 
- 
- 
+const dialog2 = document.getElementById("dialog2");
+const buttonModifier = document.getElementById("button-Modifier");
+ const userNamUpdate = document.getElementById("userNameUpdate");
+ const scientificNameUpdate = document.getElementById("scientificNameUpdate");
+ const quantitéUpdate = document.getElementById("quantitéUpdate");
+ const priceUpdate = document.getElementById("priceUpdate");
+ const URLimageUpdate = document.getElementById("URLimageUpdate");
+  const CatégorieUpdate = document.getElementById("CatégorieUpdate");
+ const ExpositionUpdate = document.getElementById("ExpositionUpdate");
+ const wateringUpdate = document.getElementById("wateringUpdate");
 
 
 let plantes = [];
@@ -40,6 +48,7 @@ buttonAnnuler.addEventListener("click", function(){
 })
 buttonEnregistrer.addEventListener("click", function(){
     dialog.close();
+   
 })
  
 getPlantes();
@@ -57,6 +66,7 @@ async function getPlantes() {
    plantes = allPlantes.plants;
     displayPlantes(plantes);
     validationDeStock(plantes);
+    updatePlante(plantes);
     
     
     
@@ -104,7 +114,7 @@ async function displayPlantes(plantes) {
                        </div>
                       <p class="text-sm italic text-gray-500 mt-1">${element.scientificName}</p>
                 </div>
-                <div class="space-y-3 text-sm text-gray-600"id="${element.id}">
+                <div class="space-y-3 text-sm text-gray-600"id="${element.name}">
                <p><span class="font-semibold text-green-900">Quantité :</span>${element.quantity} </p>
                <p> <span class="font-semibold text-green-900">Exposition :</span>  ${element.exposition} </p>
                <p>  <span class="font-semibold text-green-900">Arrosage :</span>  ${element.watering}  </p>
@@ -114,8 +124,8 @@ async function displayPlantes(plantes) {
                 </div>
                 </div>
             <div class="flex gap-6">
-                <button id="${element.id}" type="button" class=" rounded-lg  w-1/2 bg-amber-100 text-amber-900 p-2">Modifier</button>
-                <button id="${element.id}" type="button" class=" rounded-lg  w-1/2 bg-red-50 text-red-600 p-2 ">Supprimer</button>
+                <button id="${element.id}" type="button" class="modifier rounded-lg  w-1/2 bg-amber-100 text-amber-900 p-2">Modifier</button>
+                <button id="${element.id}" type="button" class="supprimer rounded-lg  w-1/2 bg-red-50 text-red-600 p-2 ">Supprimer</button>
          </div>
             </div>
             </div>`   
@@ -138,7 +148,9 @@ async function displayPlantes(plantes) {
    // console.log(plantes);
          plantes.forEach(element => {
         if (element.quantity <= 5) {
-            const quantity = document.getElementById(element.id);
+            const quantity = document.getElementById(element.name);
+          //  console.log(quantity);
+            
                 const paraghrape = document.createElement("p");
              paraghrape.className = "px-2 py-1 text-xs font-semibold text-white bg-red-600 rounded";
             paraghrape.textContent = "Stock critique";
@@ -149,9 +161,12 @@ async function displayPlantes(plantes) {
 }
 
 form.addEventListener('submit', function(event){
-    event.preventDefault();
-    
-  const validName = validationName(userName.value);
+    event.preventDefault();  
+    validationForm();
+})
+
+function validationForm(){
+    const validName = validationName(userName.value);
    const validSientificName = validationScientificName(scientificName.value);
    const validQuantite = validationQuantité(quantité.value);
    const validPrice = validationPrice(price.value);
@@ -182,8 +197,10 @@ form.addEventListener('submit', function(event){
     plantes.push(plant);
     console.log(plantes);
     displayPlantes(plantes);
+     
+   
 
-})
+}
 
 
 Catégorie.addEventListener('change', function(){
@@ -269,6 +286,57 @@ function validationURLimage(URLimage){
     errorImage.textContent = "";
     return true;
 }
+ function updatePlante(plantes){
+    const modifierBtn = plantCard.querySelectorAll(".modifier");
+   // console.log(modifierBtn);
+    let plantUpdate;
+   modifierBtn.forEach(plant =>{
+    plant.addEventListener('click', function(event){
+        console.log(event.target.id);
+        dialog2.showModal();
+     plantUpdate = plantes.find(element => element.id === event.target.id);
+    console.log(plantUpdate);
+        userNamUpdate.value = plantUpdate.name;
+      scientificNameUpdate.value = plantUpdate.scientificName;
+       CatégorieUpdate.value = plantUpdate.category;
+       ExpositionUpdate.value = plantUpdate.exposition;
+        wateringUpdate.value = plantUpdate.watering;
+       quantitéUpdate.value = plantUpdate.quantity;
+       priceUpdate.value = plantUpdate.price;
+       URLimageUpdate.value = plantUpdate.image;
+    })
+   })
+
+   buttonModifier.addEventListener('click', function(event){
+    event.preventDefault();
+    plantUpdate.name = userNamUpdate.value;
+    plantUpdate.scientificName = scientificNameUpdate.value;
+    plantUpdate.category = CatégorieUpdate.value;
+    plantUpdate.exposition = ExpositionUpdate.value
+    plantUpdate.watering=wateringUpdate.value;
+    plantUpdate.quantity = quantitéUpdate.value;
+    plantUpdate.price = priceUpdate.value ; 
+    plantUpdate.image = URLimageUpdate.value;
+
+    console.log(plantes);
+    dialog2.close();
+    displayPlantes(plantes);
+})
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
