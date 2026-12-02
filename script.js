@@ -90,6 +90,7 @@ async function displayPlantes(plantes) {
      }
     // console.log(plantes);
      
+     plantCard.innerHTML = "";
      plantes.forEach(element => {
      plantCard.innerHTML += ` <div class="w-full bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm ">
             <div class="w-full h-52 overflow-hidden">
@@ -138,6 +139,7 @@ async function displayPlantes(plantes) {
          plantes.forEach(element => {
         if (element.quantity <= 5) {
             const quantity = document.getElementById(element.id);
+            const quantity = document.getElementById(element.name);
                 const paraghrape = document.createElement("p");
              paraghrape.className = "px-2 py-1 text-xs font-semibold text-white bg-red-600 rounded";
             paraghrape.textContent = "Stock critique";
@@ -270,6 +272,9 @@ function validationURLimage(URLimage){
 }
 
 
+
+    
+   
 
 
 
