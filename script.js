@@ -35,6 +35,9 @@ const somme = document.querySelector(".total");
 const valeurTotal = document.querySelector(".valeurTotal");
 
 const category = document.getElementById("category");
+const recherche = document.getElementById("recherche");
+const trie = document.getElementById("trie");
+const réinitialiser = document.getElementById("réinitialiser");
 
 let plantes = [];
 
@@ -48,9 +51,7 @@ ajouterPlant.addEventListener("click", function () {
 buttonAnnuler.addEventListener("click", function () {
   dialog.close();
 });
-buttonEnregistrer.addEventListener("click", function () {
-  dialog.close();
-});
+
 
 getPlantes();
 
@@ -62,12 +63,11 @@ async function getPlantes() {
     if (!response.ok) {
       throw new Error(" failed , try again");
     }
-    let allPlantes = await response.json();
+    plantes = await response.json();
     // console.log(plantes.plants);
-    plantes = allPlantes.plants;
+    plantes = plantes.plants;
     displayPlantes(plantes);
     validationDeStock(plantes);
-    updatePlante(plantes);
     displayReferense(plantes);
     displayQuantite(plantes);
     displayValeurTotal(plantes);
@@ -132,6 +132,7 @@ async function displayPlantes(plantes) {
             </div>`;
     });
     suppimePlant(plantes);
+    updatePlante(plantes);
   } catch (error) {
     console.log(error);
     const div = document.createElement("div");
@@ -163,6 +164,7 @@ function validationDeStock(plantes) {
 form.addEventListener("submit", function (event) {
   event.preventDefault();
   validationForm();
+  dialog.close();
 });
 
 function validationForm() {
@@ -206,16 +208,6 @@ function validationForm() {
   displayReferense(plantes);
   displayValeurTotal(plantes);
 }
-
-Catégorie.addEventListener("change", function () {
-  console.log(Catégorie.value);
-});
-Exposition.addEventListener("change", function () {
-  console.log(Exposition.value);
-});
-watering.addEventListener("change", function () {
-  console.log(watering.value);
-});
 
 function validationName(userName) {
   if (userName.trim() === "") {
@@ -361,29 +353,93 @@ function suppimePlant(plantes) {
         .then((result) => {
           //console.log(result.isConfirmed);
           if (result.isConfirmed) {
-          let  findIndexPlant = plantes.findIndex((element) => element.id === event.target.id );
+            let findIndexPlant = plantes.findIndex(
+              (element) => element.id === event.target.id,
+            );
             console.log(findIndexPlant);
-            plantes.splice(findIndexPlant,1);
-            console.log(plantes); 
-           displayPlantes(plantes);
+            plantes.splice(findIndexPlant, 1);
+            console.log(plantes);
+            displayPlantes(plantes);
             displayReferense(plantes);
-           displayQuantite(plantes);
-           displayValeurTotal(plantes);
+            displayQuantite(plantes);
+            displayValeurTotal(plantes);
           }
         });
     });
   });
 }
 
-category.addEventListener('change', function(){
-    let catrgoryPlante = plantes.filter(element=> element.category === category.value);
-    console.log(catrgoryPlante);
-    displayPlantes(catrgoryPlante);
-})
 
 
+category.addEventListener("change", function () {
+  filterCategore(category.value);
+});
+recherche.addEventListener("input", function () {
+  serchPlante(recherche.value);
+});
+trie.addEventListener("change", function () {
+  triePlant(trie.value);
+});
+
+réinitialiser.addEventListener("click", function () {
+  displayPlantes(plantes);
+  category.value = "All";
+  trie.value = "All";
+
+});
 
 
+function filterCategore(category) {
+  let catrgoryPlante = plantes.filter(
+    (element) => element.category === category,
+  );
+  console.log(catrgoryPlante);
+  displayPlantes(catrgoryPlante);
+}
 
 
+function serchPlante(recherche) {
+  let newplantes;
+  newplantes = plantes.filter(
+    (plant) =>
+      plant.name.toLowerCase().includes(recherche) ||
+      plant.scientificName.toLowerCase().includes(recherche),
+  );
+  displayPlantes(newplantes);
+}
 
+function triePlant(trie) {
+  let newplantes = [...plantes];
+  if (trie.value === "Nom A-Z") {
+    newplantes.sort((a, b) => {
+      return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+    });
+  }
+
+  if (trie.value === "Nom Z-A") {
+    newplantes.sort((a, b) => {
+      return b.name.toLowerCase().localeCompare(a.name.toLowerCase());
+    });
+  }
+  if (trie === "Prix croissant") {
+    newplantes.sort((a, b) => {
+      return a.price - b.price;
+    });
+  }
+  if (trie === "Prix décroissant") {
+    newplantes.sort((a, b) => {
+      return b.price - a.price;
+    });
+  }
+  if (trie === "Quantité en stock coissant") {
+    newplantes.sort((a, b) => {
+      return a.quantity - b.quantity;
+    });
+  }
+  if (trie === "Quantité en stock décroissant") {
+    newplantes.sort((a, b) => {
+      return b.quantity - a.quantity;
+    });
+  }
+  displayPlantes(newplantes);
+}
