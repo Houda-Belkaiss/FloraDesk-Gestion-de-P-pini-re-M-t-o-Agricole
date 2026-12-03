@@ -66,15 +66,15 @@
             </div>
             </div>
         </section>
-        <section class=" mr-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ml-10">
+        <section id="filter" class="ml-8 mr-6 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4 ">
             <div class="flex flex-col ">
                 <label>Recherche</label>
-                <input type="text" placeholder="recherche" class="border rounded-lg p-2 ">
+                <input id="recherche" type="text" placeholder="recherche" class="border rounded-lg p-2 ">
             </div>
             <div class="flex flex-col ">
                 <label>Catégorie</label>
                 <select id="category" class="border rounded-lg p-2">
-                    <option>All</option>
+                    <option selected disabled>All</option>
                     <option >Aromatique</option>
                      <option >Plante d'intérieur</option>
                      <option>Arbre fruitier</option>
@@ -82,18 +82,26 @@
                      <option>Plante ornementale</option>
                 </select>
             </div>
-            <div class="flex flex-col  ">
+            <div class="flex flex-col ">
                 <label >Trier par</label>
-                <select  class="border rounded-lg p-2">
-                     <option value="">Nom A-Z</option>
-                     <option value="">Prix croissant</option>
-                     <option value="">Prix décroissant</option>
+                <select id="trie" class="border rounded-lg p-2">
+                    <option selected disabled>All</option>
+                     <option>Nom A-Z</option>
+                     <option>Nom Z-A</option>
+                     <option>Prix croissant</option>
+                     <option>Prix décroissant</option>
+                     <option>Quantité en stock coissant</option>
+                     <option>Quantité en stock décoissant</option>
                     </select>
                 
             </div>
-            <div>
+            <div class="w-full">
                 <P>Ajouter</P>
-               <button id="ajoute-plante" type="submit" class=" bg-green-700 text-white px-4 py-2 rounded-lg">Ajouter une plante</button>
+               <button id="ajoute-plante" type="submit" class=" bg-green-700 text-white  py-2 rounded-lg w-full">Ajouter une plante</button>
+            </div>  
+            <div>
+                <P>Réinitialiser</P>
+               <button id="réinitialiser" type="submit" class=" bg-green-700 text-white  py-2 rounded-lg w-full">Réinitialiser </button>
             </div>  
         </section>
         <dialog id="dialog" class="w-[90%] max-w-lg rounded-xl p-6 m-auto">
@@ -108,7 +116,7 @@
                     <span id="error-scientificName" class="text-red-500"></span>
                     <label>Catégorie</label>
                     <select id="Catégorie" class="w-full border rounded-lg p-2">
-                        <option >Choisir une catégorie</option>
+                        <option selected disabled >Choisir une catégorie</option>
                         <option >Aromatique</option>
                          <option >Plante d'intérieur</option>
                          <option>Arbre fruitier</option>
@@ -117,7 +125,7 @@
                     </select>
                     <label>Exposition</label>
                     <select id="Exposition" class="w-full border rounded-lg p-2">
-                        <option>All</option>
+                         <option selected disabled>All</option>
                         <option>Mi-ombre</option>
                         <option>Plein soleil</option>
                         <option>Lumière indirecte</option>
@@ -125,6 +133,7 @@
                     </select>
                     <label>watering</label>
                     <select id="watering" class="w-full border rounded-lg p-2">
+                         <option selected disabled>All</option>
                         <option >Modéré</option>
                         <option >Faible</option>
                         <option >Fréquent</option>
@@ -178,7 +187,7 @@
                     <input id="scientificNameUpdate" type="text" class="w-full border rounded-lg p-2"  placeholder="Exemple:Goeppertia orbifolia">
                     <label>Catégorie</label>
                     <select id="CatégorieUpdate" class="w-full border rounded-lg p-2">
-                        <option >Choisir une catégorie</option>
+                        <option selected disabled >Choisir une catégorie</option>
                         <option >Aromatique</option>
                          <option >Plante d'intérieur</option>
                          <option>Arbre fruitier</option>
@@ -187,7 +196,7 @@
                     </select>
                     <label>Exposition</label>
                     <select id="ExpositionUpdate" class="w-full border rounded-lg p-2">
-                        <option>All</option>
+                        <option selected disabled>All</option>
                         <option>Mi-ombre</option>
                         <option>Plein soleil</option>
                         <option>Lumière indirecte</option>
@@ -195,6 +204,7 @@
                     </select>
                     <label>watering</label>
                     <select id="wateringUpdate" class="w-full border rounded-lg p-2">
+                        <option selected disabled>All</option>
                         <option >Modéré</option>
                         <option >Faible</option>
                         <option >Fréquent</option>
