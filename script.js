@@ -346,7 +346,6 @@ function displayValeurTotal(plantes) {
 
 function suppimePlant(plantes) {
   const supprimeBtn = plantCard.querySelectorAll(".supprimer");
-  let newPlantes;
   supprimeBtn.forEach((button) => {
     button.addEventListener("click", function (event) {
       console.log(event.target.id);
@@ -362,14 +361,14 @@ function suppimePlant(plantes) {
         .then((result) => {
           //console.log(result.isConfirmed);
           if (result.isConfirmed) {
-            newPlantes = plantes.filter(
-              (element) => element.id != event.target.id,
-            );
-            console.log(newPlantes);
-            displayPlantes(newPlantes);
-            displayReferense(newPlantes);
-            displayQuantite(newPlantes);
-            displayValeurTotal(newPlantes);
+          let  findIndexPlant = plantes.findIndex((element) => element.id === event.target.id );
+            console.log(findIndexPlant);
+            plantes.splice(findIndexPlant,1);
+            console.log(plantes); 
+           displayPlantes(plantes);
+            displayReferense(plantes);
+           displayQuantite(plantes);
+           displayValeurTotal(plantes);
           }
         });
     });
@@ -381,8 +380,9 @@ category.addEventListener('change', function(){
     console.log(catrgoryPlante);
     displayPlantes(catrgoryPlante);
     
-    
 })
+
+
 
 
 
