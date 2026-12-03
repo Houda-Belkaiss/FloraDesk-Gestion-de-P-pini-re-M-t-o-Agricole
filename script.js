@@ -68,11 +68,11 @@ async function getPlantes() {
     plantes = plantes.plants;
     displayPlantes(plantes);
     validationDeStock(plantes);
-    displayReferense(plantes);
+   displayReferense(plantes);
     displayQuantite(plantes);
     displayValeurTotal(plantes);
-    suppimePlant(plantes);
-  } catch (error) {
+    suppimePlant(plantes);    
+   } catch (error) {
     console.log(error);
     const div = document.createElement("div");
     div.className = "card";
