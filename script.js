@@ -379,8 +379,8 @@ category.addEventListener('change', function(){
     let catrgoryPlante = plantes.filter(element=> element.category === category.value);
     console.log(catrgoryPlante);
     displayPlantes(catrgoryPlante);
-    
 })
+
 
 
 
