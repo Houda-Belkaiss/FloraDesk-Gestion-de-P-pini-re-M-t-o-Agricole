@@ -372,74 +372,64 @@ function suppimePlant(plantes) {
 
 
 category.addEventListener("change", function () {
-  filterCategore(category.value);
+  filtrePlantes();
 });
-recherche.addEventListener("input", function () {
-  serchPlante(recherche.value);
+recherche.addEventListener("input", function() {
+    filtrePlantes();
 });
+
 trie.addEventListener("change", function () {
-  triePlant(trie.value);
+  filtrePlantes();
 });
 
 réinitialiser.addEventListener("click", function () {
-  displayPlantes(plantes);
+  recherche.value = "";
   category.value = "All";
   trie.value = "All";
-
+  filtrePlantes();
 });
 
-
-function filterCategore(category) {
-  let catrgoryPlante = plantes.filter(
-    (element) => element.category === category,
-  );
-  console.log(catrgoryPlante);
-  displayPlantes(catrgoryPlante);
-}
-
-
-function serchPlante(recherche) {
-  let newplantes;
-  newplantes = plantes.filter(
+function filtrePlantes(){
+  let newPlantes = [...plantes];
+  if (recherche.value.trim() != "") {
+    newPlantes = newPlantes.filter(
     (plant) =>
-      plant.name.toLowerCase().includes(recherche) ||
-      plant.scientificName.toLowerCase().includes(recherche),
-  );
-  displayPlantes(newplantes);
-}
+      plant.name.toLowerCase().includes(recherche.value) ||
+      plant.scientificName.toLowerCase().includes(recherche.value));
+  }
+  if (category.value !== "All") {
+    newPlantes = newPlantes.filter((element) => element.category === category.value);
 
-function triePlant(trie) {
-  let newplantes = [...plantes];
+  }
   if (trie.value === "Nom A-Z") {
-    newplantes.sort((a, b) => {
-      return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
-    });
+    newPlantes.sort((a, b) => {  
+               return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });      
+       }
+      if (trie.value === "Nom Z-A") {  
+           newPlantes.sort((a, b) => { 
+            return b.name.toLowerCase().localeCompare(a.name.toLowerCase()) }); 
+        }  
+        if (trie.value === "Prix croissant") {  
+           newPlantes.sort((a, b) => {  
+             return a.price - b.price });    
+       }  
+        if (trie.value === "Prix décroissant") {  
+           newPlantes.sort((a, b) => {  
+             return b.price - a.price });    
+       }  
+        if (trie.value === "Quantité en stock coissant") {
+      newPlantes.sort((a, b) => {
+        return a.quantity - b.quantity });
+     // console.log(newPlantes);
+    }
+ 
+ if (trie.value === "Quantité en stock décoissant") {
+      newPlantes.sort((a, b) => {  
+             return b.quantity - a.quantity });
+      console.log(newPlantes);       
+    }
+    
+    displayPlantes(newPlantes);
   }
-
-  if (trie.value === "Nom Z-A") {
-    newplantes.sort((a, b) => {
-      return b.name.toLowerCase().localeCompare(a.name.toLowerCase());
-    });
-  }
-  if (trie === "Prix croissant") {
-    newplantes.sort((a, b) => {
-      return a.price - b.price;
-    });
-  }
-  if (trie === "Prix décroissant") {
-    newplantes.sort((a, b) => {
-      return b.price - a.price;
-    });
-  }
-  if (trie === "Quantité en stock coissant") {
-    newplantes.sort((a, b) => {
-      return a.quantity - b.quantity;
-    });
-  }
-  if (trie === "Quantité en stock décroissant") {
-    newplantes.sort((a, b) => {
-      return b.quantity - a.quantity;
-    });
-  }
-  displayPlantes(newplantes);
-}
+ 
+  
