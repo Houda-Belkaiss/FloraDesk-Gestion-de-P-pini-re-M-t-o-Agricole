@@ -12,7 +12,6 @@ const price = document.getElementById("price");
 const URLimage = document.getElementById("URLimage");
 const errorName = document.getElementById("error-name");
 const errorScientificName = document.getElementById("error-scientificName");
-const errorCategory = document.getElementById("error-category");
 const errorQuantité = document.getElementById("error-quantité");
 const errorPrix = document.getElementById("error-prix");
 const errorImage = document.getElementById("error-image");
@@ -245,14 +244,6 @@ function validationScientificName(scientificName) {
     return false;
   }
   errorScientificName.textContent = "";
-  return true;
-}
-function validationCategory(category){
-  if (category == "Choisir une catégorie") {
-    errorCategory = "select Category"
-    errorCategory.textContent = "select Category";
-    return false;
-  }
   return true;
 }
 
