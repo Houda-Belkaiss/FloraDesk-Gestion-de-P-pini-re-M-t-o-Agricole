@@ -12,6 +12,7 @@ const price = document.getElementById("price");
 const URLimage = document.getElementById("URLimage");
 const errorName = document.getElementById("error-name");
 const errorScientificName = document.getElementById("error-scientificName");
+const errorCategory = document.getElementById("error-category");
 const errorQuantité = document.getElementById("error-quantité");
 const errorPrix = document.getElementById("error-prix");
 const errorImage = document.getElementById("error-image");
@@ -164,7 +165,7 @@ function validationDeStock(plantes) {
 form.addEventListener("submit", function (event) {
   event.preventDefault();
   validationForm();
-  dialog.close();
+  
 });
 
 function validationForm() {
@@ -178,7 +179,11 @@ function validationForm() {
     validSientificName === false ||
     validQuantite === false ||
     validPrice === false ||
-    validURL === false
+    validURL === false ||
+    Catégorie.value == "Choisir une catégorie" ||
+    Exposition.value == "All" ||
+    watering.value == "All"
+   
   ) {
     return;
   }
@@ -197,11 +202,15 @@ function validationForm() {
 
   userName.value = "";
   scientificName.value = "";
+  Catégorie.value = "Choisir une catégorie";
+  Exposition.value = "All";
+  watering.value = "All";
   quantité.value = "";
   price.value = "";
   URLimage.value = "";
   console.log(plant);
   plantes.push(plant);
+  dialog.close();
   console.log(plantes);
   displayPlantes(plantes);
   displayQuantite(plantes);
@@ -236,6 +245,14 @@ function validationScientificName(scientificName) {
     return false;
   }
   errorScientificName.textContent = "";
+  return true;
+}
+function validationCategory(category){
+  if (category == "Choisir une catégorie") {
+    errorCategory = "select Category"
+    errorCategory.textContent = "select Category";
+    return false;
+  }
   return true;
 }
 
