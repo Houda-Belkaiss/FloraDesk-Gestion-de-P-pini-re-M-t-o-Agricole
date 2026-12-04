@@ -15,8 +15,8 @@ const errorScientificName = document.getElementById("error-scientificName");
 const errorQuantité = document.getElementById("error-quantité");
 const errorPrix = document.getElementById("error-prix");
 const errorImage = document.getElementById("error-image");
-const Catégorie = document.getElementById("Catégorie");
-const Exposition = document.getElementById("Exposition");
+const catégorie = document.getElementById("Catégorie");
+const exposition = document.getElementById("Exposition");
 const watering = document.getElementById("watering");
 const buttonEnregistrer = document.getElementById("button-enregistrer");
 
@@ -33,7 +33,7 @@ const wateringUpdate = document.getElementById("wateringUpdate");
 const references = document.querySelector(".references");
 const somme = document.querySelector(".total");
 const valeurTotal = document.querySelector(".valeurTotal");
-
+const buttonAnnulerUpdate = document.getElementById("button-annulerUpdate");
 const category = document.getElementById("category");
 const recherche = document.getElementById("recherche");
 const trie = document.getElementById("trie");
@@ -52,7 +52,9 @@ buttonAnnuler.addEventListener("click", function () {
   dialog.close();
 });
 
-
+buttonAnnulerUpdate.addEventListener("click", function(){
+  dialog2.close();
+})
 getPlantes();
 
 async function getPlantes() {
@@ -86,10 +88,10 @@ async function getPlantes() {
   }
 }
 
-async function displayPlantes(plantes) {
+async function displayPlantes(plantesAffiche) {
   try {
     plantCard.innerHTML = "";
-    if (plantes.length == 0) {
+    if (plantesAffiche.length == 0) {
       const div = document.createElement("div");
       div.className = "card";
       const message = document.createElement("p");
@@ -102,7 +104,7 @@ async function displayPlantes(plantes) {
     // console.log(plantes);
 
     plantCard.innerHTML = "";
-    plantes.forEach((element) => {
+   plantesAffiche.forEach((element) => {
       plantCard.innerHTML += ` <div class="w-full bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm ">
             <div class="w-full h-52 overflow-hidden">
                 <img src="${element.image}" alt="${element.name}" class="w-full h-full object-cover">
@@ -148,13 +150,12 @@ async function displayPlantes(plantes) {
 function validationDeStock(plantes) {
   // console.log(plantes);
   plantes.forEach((element) => {
-    if (element.quantity <= 5) {
+    if (Number(element.quantity) <= 5) {
       const quantity = document.getElementById(element.name);
       //  console.log(quantity);
 
       const paraghrape = document.createElement("p");
-      paraghrape.className =
-        "px-2 py-1 text-xs font-semibold text-white bg-red-600 rounded";
+      paraghrape.className = "px-2 py-1 text-xs font-semibold text-white bg-red-600 rounded";
       paraghrape.textContent = "Stock critique";
       quantity.appendChild(paraghrape);
     }
@@ -179,8 +180,8 @@ function validationForm() {
     validQuantite === false ||
     validPrice === false ||
     validURL === false ||
-    Catégorie.value == "Choisir une catégorie" ||
-    Exposition.value == "All" ||
+    catégorie.value == "Choisir une catégorie" ||
+    exposition.value == "All" ||
     watering.value == "All"
    
   ) {
@@ -191,18 +192,18 @@ function validationForm() {
     id: Date.now(),
     name: userName.value,
     scientificName: scientificName.value,
-    category: Catégorie.value,
-    exposition: Exposition.value,
+    category: catégorie.value,
+    exposition: exposition.value,
     watering: watering.value,
-    quantity: quantité.value,
-    price: price.value,
+    quantity: Number(quantité.value),
+    price: Number(price.value),
     image: URLimage.value,
   };
 
   userName.value = "";
   scientificName.value = "";
-  Catégorie.value = "Choisir une catégorie";
-  Exposition.value = "All";
+  catégorie.value = "Choisir une catégorie";
+  exposition.value = "All";
   watering.value = "All";
   quantité.value = "";
   price.value = "";
@@ -212,6 +213,7 @@ function validationForm() {
   dialog.close();
   console.log(plantes);
   displayPlantes(plantes);
+  validationDeStock(plantes);
   displayQuantite(plantes);
   displayReferense(plantes);
   displayValeurTotal(plantes);
@@ -294,7 +296,7 @@ function updatePlante(plantes) {
     plant.addEventListener("click", function (event) {
       console.log(event.target.id);
       dialog2.showModal();
-      plantUpdate = plantes.find((element) => element.id === event.target.id);
+      plantUpdate = plantes.find((element) => element.id == event.target.id);
       console.log(plantUpdate);
       userNamUpdate.value = plantUpdate.name;
       scientificNameUpdate.value = plantUpdate.scientificName;
@@ -321,6 +323,7 @@ function updatePlante(plantes) {
     console.log(plantes);
     dialog2.close();
     displayPlantes(plantes);
+    validationDeStock(plantes);
   });
 }
 
@@ -331,7 +334,7 @@ function displayReferense(plantes) {
 
 function displayQuantite(plantes) {
   const total = plantes.reduce((acc, element) => {
-    return acc + element.quantity;
+    return acc + Number(element.quantity);
   }, 0);
   // console.log(total);
   somme.textContent = total;
@@ -339,7 +342,7 @@ function displayQuantite(plantes) {
 
 function displayValeurTotal(plantes) {
   const somme = plantes.reduce((acc, element) => {
-    return acc + element.quantity * element.price;
+    return acc +( Number(element.quantity )*Number(element.price));
   }, 0);
   valeurTotal.textContent = somme;
 }
@@ -362,7 +365,7 @@ function suppimePlant(plantes) {
           //console.log(result.isConfirmed);
           if (result.isConfirmed) {
             let findIndexPlant = plantes.findIndex(
-              (element) => element.id === event.target.id,
+              (element) => element.id == event.target.id,
             );
             console.log(findIndexPlant);
             plantes.splice(findIndexPlant, 1);

@@ -52,19 +52,22 @@ async function getApiMétio(result){
         //console.log(métio.current);
         
         const h2 = document.createElement("h2");
-        h2.className = "text-2xl font-bold";
+        h2.className = "text-4xl font-bold text-blue-700 text-center";
         h2.textContent = `${métio.current.temperature_2m} °C`;
         température.appendChild(h2);
 
          const windSpeed = document.createElement("p");
+         windSpeed.className = "text-sm text-gray-700 mb-3";
         windSpeed.textContent = `la vitesse du vent:${métio.current.wind_speed_10m} km/h`;
         information.appendChild(windSpeed);
 
          const Precipitation = document.createElement("p");
-        Precipitation.textContent = `Precipitation :${métio.current.precipitation} mm`;
+         Precipitation.className = "text-sm text-gray-700 mb-3";
+        Precipitation.textContent = ` Precipitation :${métio.current.precipitation} mm`;
         information.appendChild(Precipitation);
 
          const humidity = document.createElement("p");
+         humidity.className = "text-sm text-gray-700";
         humidity.textContent = ` Humidity :${métio.current.relative_humidity_2m} `;
         information.appendChild(humidity);
         
