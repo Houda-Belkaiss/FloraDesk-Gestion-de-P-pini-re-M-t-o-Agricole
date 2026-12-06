@@ -45,6 +45,10 @@ async function getApiMétio(result){
     température.textContent = "";
     information.textContent = "";
     try {
+        if (result.length == 0) {
+        conseil.textContent = "Ville introuvable";
+        return;
+    }
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${result[0].latitude}&longitude=${result[0].longitude}&current=temperature_2m,precipitation,weather_code,wind_speed_10m,relative_humidity_2m`);
        // const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${result[0].latitude}&longitude=${result[0].longitude}&hourly=temperature_2m&current=temperature_2m,precipitation,weather_code,wind_speed_10m,rain,relative_humidity_2m,apparent_temperature,is_day,showers,snowfall,cloud_cover,pressure_msl,surface_pressure,wind_direction_10m,wind_gusts_10m`)
         const métio = await response.json();
