@@ -476,8 +476,8 @@ function filtrePlantes() {
   if (recherche.value.trim() != "") {
     newPlantes = newPlantes.filter(
       (plant) =>
-        plant.name.toLowerCase().includes(recherche.value) ||
-        plant.scientificName.toLowerCase().includes(recherche.value),
+        plant.name.toLowerCase().includes(recherche.value.trim().toLowerCase()) ||
+        plant.scientificName.toLowerCase().includes(recherche.value.trim().toLowerCase()),
     );
   }
   if (category.value !== "All") {
