@@ -3,6 +3,8 @@ const température = document.querySelector(".température");
 const information = document.querySelector(".information");
 const conseil = document.querySelector(".conseil");
 const titre = document.querySelector(".titre");
+
+
 async function getVille() {
     try {
         const response = await fetch("ville.json");
